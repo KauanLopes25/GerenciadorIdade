@@ -4,13 +4,37 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.FontScaling
+import androidx.compose.ui.unit.dp
 import com.example.gerenciadoridade.ui.theme.GerenciadorIdadeTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,10 +44,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             GerenciadorIdadeTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    AgeScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
@@ -31,17 +52,75 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
+fun AgeScreen(modifier: Modifier = Modifier) {
+    Column(
         modifier = modifier
-    )
-}
+            .background(Color.White)
+            .fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        var idade by remember {
+            mutableStateOf(0)
+        }
+        Row(
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    GerenciadorIdadeTheme {
-        Greeting("Android")
+        ) {
+            Text(text = "Qual é a sua idade?")
+        }
+        Row(
+
+        ) {
+            Text(text = "Aperte os botões para informar a sua idade")
+        }
+        Row(
+
+        ) {
+            Text(text = "$idade")
+        }
+        Row(
+
+        ) {
+            Button(
+                onClick = {
+                    idade = idade - 1
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Blue,
+                    contentColor = Color.Black
+                ),
+                shape = RoundedCornerShape(topEnd = 10.dp, topStart = 10.dp, bottomStart = 10.dp, bottomEnd = 10.dp)
+            ) {
+              Text(
+                  text = "-",
+                  modifier = Modifier
+                      .size(200.dp),
+                  color = Color.White
+
+              )
+            }
+            Button(
+                onClick = {
+                    idade = idade + 1
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Blue,
+                    contentColor = Color.Black
+                ),
+                shape = RoundedCornerShape(topEnd = 10.dp, topStart = 10.dp, bottomStart = 10.dp, bottomEnd = 10.dp)
+            ) {
+                Text(
+                    text = "-",
+                    modifier = Modifier
+                        .size(200.dp),
+                    color = Color.White
+                )
+            }
+        }
+        Row(
+
+        ) {
+            Text(text = "Você é MENOR de idade")
+        }
     }
 }
